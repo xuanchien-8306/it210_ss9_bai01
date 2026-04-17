@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Thanh toán - RikkeiMall</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; background-color: #f4f7f6; }
+    .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 500px; margin: auto; }
+    .btn-add { background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+    .cart-list { margin-top: 20px; padding-left: 20px; }
+    .status { color: #007bff; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>🛍️ Giỏ hàng của bạn</h2>
+
+  <p class="status" th:text="${message}"></p>
+
+  <ul class="cart-list" th:if="${cartItems != null}">
+    <li th:each="item : ${cartItems}" th:text="${item}"></li>
+  </ul>
+
+  <hr>
+
+  <h4>Thử nghiệm Thêm sản phẩm:</h4>
+  <form action="/add-to-cart" method="post">
+    <select name="productId" style="padding: 8px;">
+      <option value="iPhone 15 Pro Max">iPhone 15 Pro Max</option>
+      <option value="MacBook Pro M3">MacBook Pro M3</option>
+      <option value="AirPods Pro 2">AirPods Pro 2</option>
+    </select>
+    <button type="submit" class="btn-add">Thêm vào giỏ</button>
+  </form>
+
+  <p style="font-size: 0.8em; color: #666; margin-top: 20px;">
+    * Ghi chú: Dữ liệu này được lưu trong <b>HttpSession</b>, nên khi bạn Refresh trang hoặc Redirect, nó vẫn sẽ tồn tại.
+  </p>
+</div>
+
+</body>
+</html>
